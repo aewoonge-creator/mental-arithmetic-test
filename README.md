@@ -6,7 +6,7 @@ EEG/ECG research tool inspired by the modified Montreal Imaging Stress Task (MIS
 
 ## Protocol
 
-Default: EO → AC1 → AC2 → AC3 → AC4 (5 min each, 25 min total). Optional Recovery adds 5 min to reproduce the original block sequence. A single stage can also be run; duration is configurable.
+Default: EO → AC1 → AC2 → AC3 → AC4 (5 min each, 25 min total). Optional Recovery adds 5 min to reproduce the original block sequence. A single stage can also be run. Choose a common duration for all active stages or independently set the measurement duration of EO, AC1, AC2, AC3, AC4 and optional Recovery (1–3600 seconds each). The GUI displays the total planned session time excluding training.
 
 | Stage | Task | Example |
 | --- | --- | --- |
