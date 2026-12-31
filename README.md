@@ -17,19 +17,22 @@ Default: EO → AC1 → AC2 → AC3 → AC4 (5 min each, 25 min total). Optional
 | AC4 | Four single-/double-digit operands, +/−, ×, ÷ | 96 ÷ 4 × 2 − 43 |
 | Recovery (optional) | Eyes-open fixation | black dot |
 
-Every generated answer is an integer 0–9. Division is exact and follows standard operator precedence. Select the answer using the mouse.
+Division is exact and follows standard operator precedence. Enter the integer answer (including negative or multi-digit answers) directly with the keyboard.
+
+The existing legacy sequence (EO → Lv1 → Lv2 → Lv3) remains available. The new controlled addition protocol (EO → Add2 → Add3 → Add4) uses randomly generated two-digit operands (10–99), addition only, and 2, 3 or 4 operands respectively. Each can also be selected independently. This isolates operation type and digit count, but does not guarantee a linear increase in workload, stress or theta power.
 
 ## Conditions
 
 - Control: no per-question time limit; each block still ends automatically.
-- Stress / Fixed: configurable per-question limits for AC1–AC4 (defaults 3, 5, 8, 12 seconds are illustrative, not published timings).
-- Stress / Adaptive: six unrecorded training trials per selected arithmetic level; initial limit is 90% of the mean correct response time. After three successive correct answers, the limit is 90% of their mean RT; after three successive errors/timeouts, it increases by 10%. Limits are bounded to 0.5–120 seconds. When no training answer is correct, the initial limit uses 90% of the default fixed value and a warning appears before starting. Actual accuracy is not guaranteed to fall within a specific target range.
+- Stress / Fixed: configurable per-question limits for every selected arithmetic stage; defaults are illustrative, not published timings.
+- Stress / Adaptive (manual initial limit): enter the starting limit for each stage; no training.
+- Stress / MIST adaptive (calibrated): untimed practice for each selected arithmetic stage for at least 120 seconds and at least three correct answers. The practice continues until both criteria are met. Initial time limit = 90% of mean correct response time. Training is separate from measurement and the Ready screen displays calibration results. Both adaptive modes set the next limit to 90% of the mean RT of three consecutive correct answers or to 110% of the existing limit after three consecutive errors/timeouts. Limits are bounded to 0.5–120 seconds. Actual accuracy is not guaranteed to fall within a specific target range.
 - Real correctness, timeout, and running accuracy feedback only in timed stress mode; no fabricated peer comparison or negative social evaluation. In Control, only correctness feedback is shown.
 - Training is excluded from recorded trials. An individual preparation screen separates training from measurement start.
 
 ## CSV and synchronization
 
-CSV records stage markers and individual trials, UTC and session-relative millisecond timestamps, planned and actual stage duration, initial/actual per-question limit, responses, RT/exposure, timeout, accuracy, optional stage-specific stress ratings (0–7), and comments. Stage-end incomplete trials are recorded separately as BlockEnd and excluded from scored accuracy. Files contain session start/end timestamps in the filename (Asia/Seoul time).
+CSV records stage markers and individual trials, UTC and session-relative millisecond timestamps, planned and actual stage duration, initial/actual per-question limit, responses, RT/exposure, timeout, accuracy, optional stage-specific stress ratings (0–7), and comments. Stage-end incomplete trials are recorded separately as BlockEnd and excluded from scored accuracy. Files contain stage/sequence, condition, timing mode and session start/end timestamps (Asia/Seoul time). MIST calibration mean correct RT, correct/total trial counts and duration are exported along with the per-stage initial and actual per-question time limits.
 
 Start the EEG/ECG system separately and then start the task. The GUI does **not** send hardware triggers or acquire physiological data. Keep the browser visible; background scheduling can delay task transitions. Actual timestamps are recorded. Do not infer clinical stress levels from task labels alone.
 
